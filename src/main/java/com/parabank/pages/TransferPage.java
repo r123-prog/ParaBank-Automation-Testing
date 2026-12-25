@@ -1,8 +1,8 @@
 package com.parabank.pages;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.support.ui.ExpectedConditions;
 
 public class TransferPage extends BasePage {
     public TransferPage(WebDriver driver) {
@@ -21,16 +21,27 @@ public class TransferPage extends BasePage {
     }
 
     public boolean completed() {
-        wait.until(ExpectedConditions.or(
-                ExpectedConditions.visibilityOfElementLocated(By.id("showResult")),
-                ExpectedConditions.visibilityOfElementLocated(By.id("showError")),
-                ExpectedConditions.visibilityOfElementLocated(By.cssSelector("#showForm p.error:not([style*='display: none'])"))));
-        return driver.findElement(By.id("showResult")).isDisplayed();
+        String result = wait.until(d -> {
+            if (d.findElements(By.id("showResult")).stream().anyMatch(e -> e.isDisplayed())) return "completed";
+            if (!visibleRejection().isBlank()) return "rejected";
+            return null;
+        });
+        return result.equals("completed");
     }
 
     public String rejectionMessage() {
-        return wait.until(d ->
-                d.findElement(By.cssSelector("#showError .error, #showForm p.error")).getText().trim()
-        );
+        return wait.until(d -> {
+            String message = visibleRejection();
+            return message.isBlank() ? null : message;
+        });
+    }
+
+    private String visibleRejection() {
+        String message = driver.findElements(By.cssSelector("#showError, #showForm p.error")).stream()
+                .filter(e -> e.isDisplayed()).map(e -> e.getText().trim())
+                .filter(s -> !s.isBlank()).findFirst().orElse("");
+        if (!message.isBlank()) return message;
+        return (String) ((JavascriptExecutor) driver).executeScript(
+                "const e = document.querySelector('#amount'); return e && !e.validity.valid ? e.validationMessage : '';");
     }
 }

@@ -1,6 +1,7 @@
 package com.parabank.pages;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 
 public class BillPayPage extends BasePage {
@@ -40,5 +41,19 @@ public class BillPayPage extends BasePage {
 
     public String requiredNameError() {
         return text(By.id("validationModel-name"));
+    }
+
+    public String validationMessage() {
+        return wait.until(d -> {
+            String message = d.findElements(By.cssSelector("[id^='validationModel-'], #billpayForm .error"))
+                    .stream().filter(e -> e.isDisplayed()).map(e -> e.getText().trim())
+                    .filter(s -> !s.isBlank()).findFirst().orElse("");
+            if (!message.isBlank()) return message;
+            message = (String) ((JavascriptExecutor) d).executeScript(
+                    "const e = Array.from(document.querySelectorAll('input')).find(x => x.willValidate && !x.validity.valid); return e ? e.validationMessage : '';");
+            if (!message.isBlank()) return message;
+            if (d.findElements(By.id("billpayResult")).stream().anyMatch(e -> e.isDisplayed())) return "";
+            return null;
+        });
     }
 }

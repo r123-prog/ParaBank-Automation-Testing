@@ -18,4 +18,15 @@ public class AuthenticationTest extends BaseTest {
         DemoSession.logIn(driver).logout();
         Assert.assertTrue(new LoginPage(driver).isLoginVisible(), "Logout should return to the login form");
     }
+
+    @Test(groups = "regression", description = "High - Negative")
+    public void accountOverviewRequiresLoginAfterLogout() {
+        AccountsPage accounts = DemoSession.logIn(driver);
+        String overviewUrl = driver.getCurrentUrl();
+        accounts.logout();
+        driver.get(overviewUrl);
+        Assert.assertTrue(new LoginPage(driver).isLoginVisible(), "Login should be required after logout");
+        Assert.assertTrue(driver.findElements(org.openqa.selenium.By.id("accountTable")).isEmpty(),
+                "Account details should not be visible after logout");
+    }
 }

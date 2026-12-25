@@ -89,13 +89,17 @@ Each test invocation gets a fresh Chrome session through `@BeforeMethod` and `@A
 | Test class | Scenarios |
 | --- | --- |
 | `LoginTest` | Login form, invalid credentials, forgot-login lookup form |
-| `AuthenticationTest` | Valid login, logout |
-| `RegistrationTest` | Registration form, mismatched passwords, existing username, new customer login and logout |
+| `AuthenticationTest` | Valid login, logout, account overview access after logout |
+| `RegistrationTest` | Registration form, mismatched passwords, invalid SSN, existing username, new customer login and logout |
 | `AccountTest` | Account overview, transfer between accounts |
 | `AccountManagementTest` | Open checking and savings accounts |
-| `TransferTest` | Reject negative and zero amounts, verify sender and receiver balances |
-| `BillPayTest` | Successful payment, empty required fields |
+| `TransferTest` | Reject negative, zero, alphabetic, special-character, empty and over-balance amounts, verify sender and receiver balances |
+| `BillPayTest` | Successful payment, empty required fields, invalid payee account and non-numeric ZIP |
 | `TransactionSearchTest` | Find a transaction by ID and date |
 | `ProfileTest` | Update and restore the contact phone number |
 
-Transfer balance tests each submit a separate 1.00 transfer. Tests may be skipped when a required precondition is missing, such as sufficient source funds or an existing transaction for search. If a test fails, check the TestNG error, account IDs, credentials and demo site availability.
+Transfer balance tests each submit a separate 1.00 transfer. The over-balance test reads the source balance and attempts a transfer of that balance plus 1.00. Tests may be skipped when a required precondition is missing, such as sufficient source funds or an existing transaction for search. If a test fails, check the TestNG error, account IDs, credentials and demo site availability.
+
+Negative tests assert the expected rejection. The demo may accept some inputs or return a server error, so a failure can indicate that the site does not enforce the expected validation. Run against a demo customer you control because accepted submissions can change data.
+
+The compact test case list is available in [ParaBank Test Cases](outputs/01a2ad24-9780-7af1-b6ed-9babb021afa3/ParaBank-Test-Case-Summary.xlsx).

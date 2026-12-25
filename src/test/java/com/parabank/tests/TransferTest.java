@@ -5,6 +5,7 @@ import com.parabank.pages.AccountsPage;
 import com.parabank.pages.TransferPage;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 
 import org.testng.Assert;
 import org.testng.SkipException;
@@ -44,8 +45,34 @@ public class TransferTest extends BaseTest {
         rejectedAmount("0.00");
     }
 
-    private void rejectedAmount(String amount) {
+    @Test(groups = "regression", description = "High - Negative")
+    public void transferWithLettersIsRejected() {
+        rejectedAmount("abc");
+    }
+
+    @Test(groups = "regression", description = "High - Negative")
+    public void transferWithSpecialCharactersIsRejected() {
+        rejectedAmount("@#$");
+    }
+
+    @Test(groups = "regression", description = "High - Negative")
+    public void transferWithEmptyAmountIsRejected() {
+        rejectedAmount("");
+    }
+
+    @Test(groups = "regression", description = "High - Negative")
+    public void transferAboveAvailableBalanceIsRejected() {
         Accounts accounts = prepare();
+        BigDecimal amount = accounts.senderBalance().max(BigDecimal.ZERO)
+                .add(BigDecimal.ONE).setScale(2, RoundingMode.CEILING);
+        rejectedAmount(accounts, amount.toPlainString());
+    }
+
+    private void rejectedAmount(String amount) {
+        rejectedAmount(prepare(), amount);
+    }
+
+    private void rejectedAmount(Accounts accounts, String amount) {
         TransferPage transfer = submit(accounts, amount);
         Assert.assertFalse(transfer.completed(), "Transfer of " + amount + " should be rejected");
         String error = transfer.rejectionMessage();

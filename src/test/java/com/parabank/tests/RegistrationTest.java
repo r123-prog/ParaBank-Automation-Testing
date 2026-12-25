@@ -24,6 +24,19 @@ public class RegistrationTest extends BaseTest {
     }
 
     @Test(groups = "regression", description = "High - Negative")
+    public void invalidSsnIsRejected() {
+        RegistrationPage registration = new LoginPage(driver).openRegistration();
+        RegistrationPage.Customer c = TestData.customer("TestPass123!");
+        RegistrationPage.Customer invalid = new RegistrationPage.Customer(c.firstName(), c.lastName(),
+                c.street(), c.city(), c.state(), c.zip(), c.phone(), "12A456789",
+                c.username(), c.password());
+        registration.submit(invalid, invalid.password());
+        String error = registration.validationError().toLowerCase(java.util.Locale.ROOT);
+        Assert.assertTrue(error.contains("ssn") || error.contains("social security"),
+                "Expected an SSN validation error, received: " + error);
+    }
+
+    @Test(groups = "regression", description = "High - Negative")
     public void existingUsernameIsRejected() {
         // Confirm the configured username exists before submitting it again.
         DemoSession.logIn(driver).logout();
