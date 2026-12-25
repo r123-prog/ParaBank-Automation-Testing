@@ -39,7 +39,6 @@ System properties take precedence over environment variables.
 | `password` | `PARABANK_PASSWORD` | `demo` |
 | `fromAccount` | `PARABANK_FROM_ACCOUNT` | Empty |
 | `toAccount` | `PARABANK_TO_ACCOUNT` | Empty |
-| `allowWrites` | `PARABANK_ALLOW_WRITES` | `false` |
 
 Chrome pauses for 2 seconds after each click, text entry or selection. To slow it further, use
 
@@ -84,12 +83,12 @@ $env:PARABANK_PASSWORD = "your-demo-password"
 
 TestNG descriptions record the requested priority and type. The transfer boundary tests expect rejection and unchanged balances. Transaction searches use an existing transaction from the configured source account.
 
-Tests that change demo data skip unless `allowWrites` is enabled. Configure a demo customer and distinct account IDs belonging to that customer before running transfer tests. Account opening and bill payment require a source account. Balance tests each submit a separate 1.00 transfer. Profile testing attempts to restore the original phone number afterward. Use isolated demo accounts without concurrent activity.
+Tests can change demo data when run. Configure a demo customer and distinct account IDs belonging to that customer before running transfer tests. Account opening and bill payment require a source account. Balance tests each submit a separate 1.00 transfer. Profile testing attempts to restore the original phone number afterward. Use isolated demo accounts without concurrent activity.
 
 ```powershell
 $env:PARABANK_FROM_ACCOUNT = "your-first-account-id"
 $env:PARABANK_TO_ACCOUNT = "your-second-account-id"
-.\mvnw.cmd test "-Dgroups=regression" "-DallowWrites=true"
+.\mvnw.cmd test "-Dgroups=regression"
 ```
 
 Set `PARABANK_USERNAME` and `PARABANK_PASSWORD` to your own demo account before this command. It can create a customer and accounts, submit transfers and a bill payment, and update contact information on the demo site.

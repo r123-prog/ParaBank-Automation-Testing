@@ -14,7 +14,6 @@ public class AccountManagementTest extends BaseTest {
     public void openSavingsAccount() { openAccount("SAVINGS"); }
 
     private void openAccount(String type) {
-        DemoSession.requireWrites();
         String fundingAccount = DemoSession.sourceAccount();
         AccountsPage accounts = DemoSession.logIn(driver);
         OpenAccountPage page = accounts.openNewAccount();

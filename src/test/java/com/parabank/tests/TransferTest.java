@@ -13,7 +13,6 @@ public class TransferTest extends BaseTest {
                             BigDecimal senderBalance, BigDecimal receiverBalance) {}
 
     private Accounts prepare() {
-        DemoSession.requireWrites();
         String from = DemoSession.sourceAccount();
         String to = DemoSession.destinationAccount();
         AccountsPage page = DemoSession.logIn(driver);

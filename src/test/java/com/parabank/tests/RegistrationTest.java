@@ -6,7 +6,6 @@ import com.parabank.pages.AccountsPage;
 import com.parabank.pages.RegistrationPage;
 import com.parabank.config.TestConfig;
 import org.testng.Assert;
-import org.testng.SkipException;
 import org.testng.annotations.Test;
 
 public class RegistrationTest extends BaseTest {
@@ -26,7 +25,6 @@ public class RegistrationTest extends BaseTest {
 
     @Test(groups = "regression", description = "High - Negative")
     public void existingUsernameIsRejected() {
-        DemoSession.requireWrites();
         // Confirm the configured username exists before submitting it again.
         DemoSession.logIn(driver).logout();
         RegistrationPage registration = new LoginPage(driver).openRegistration();
@@ -42,7 +40,6 @@ public class RegistrationTest extends BaseTest {
 
     @Test(groups = "regression", description = "High - Positive")
     public void newCustomerCanLogInAndOut() {
-        if (!TestConfig.writesEnabled()) throw new SkipException("Set allowWrites=true to create a demo customer");
         RegistrationPage.Customer customer = TestData.customer("TestPass123!");
         RegistrationPage registration = new LoginPage(driver).openRegistration();
         registration.submit(customer, customer.password());

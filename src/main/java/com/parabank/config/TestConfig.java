@@ -36,7 +36,4 @@ public final class TestConfig {
         return value("password", "PARABANK_PASSWORD", "demo");
     }
 
-    public static boolean writesEnabled() {
-        return Boolean.parseBoolean(value("allowWrites", "PARABANK_ALLOW_WRITES", "false"));
-    }
 }

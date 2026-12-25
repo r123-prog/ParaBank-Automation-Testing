@@ -9,10 +9,6 @@ import org.testng.SkipException;
 final class DemoSession {
     private DemoSession() {}
 
-    static void requireWrites() {
-        if (!TestConfig.writesEnabled()) throw new SkipException("Set allowWrites=true for tests that change demo data");
-    }
-
     static AccountsPage logIn(WebDriver driver) {
         if (TestConfig.username().isBlank() || TestConfig.password().isBlank()) {
             throw new SkipException("Set PARABANK_USERNAME and PARABANK_PASSWORD");
