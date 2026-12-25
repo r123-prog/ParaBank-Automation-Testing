@@ -5,7 +5,9 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 
 public class TransferPage extends BasePage {
-    public TransferPage(WebDriver driver) { super(driver); }
+    public TransferPage(WebDriver driver) {
+        super(driver);
+    }
 
     public void transfer(String amount, String from, String to) {
         type(By.id("amount"), amount);
@@ -14,7 +16,9 @@ public class TransferPage extends BasePage {
         click(By.cssSelector("input[value='Transfer']"));
     }
 
-    public String confirmation() { return text(By.cssSelector("#showResult h1")); }
+    public String confirmation() {
+        return text(By.cssSelector("#showResult h1"));
+    }
 
     public boolean completed() {
         wait.until(ExpectedConditions.or(
@@ -25,8 +29,8 @@ public class TransferPage extends BasePage {
     }
 
     public String rejectionMessage() {
-        return wait.until(d -> d.findElements(By.cssSelector("#showError .error, #showForm p.error"))
-                .stream().filter(e -> e.isDisplayed()).map(e -> e.getText().trim())
-                .filter(s -> !s.isBlank()).findFirst().orElse(null));
+        return wait.until(d ->
+                d.findElement(By.cssSelector("#showError .error, #showForm p.error")).getText().trim()
+        );
     }
 }

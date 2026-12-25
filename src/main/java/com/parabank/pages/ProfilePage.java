@@ -5,7 +5,10 @@ import org.openqa.selenium.WebDriver;
 
 public class ProfilePage extends BasePage {
     private final By phone = By.name("customer.phoneNumber");
-    public ProfilePage(WebDriver driver) { super(driver); }
+
+    public ProfilePage(WebDriver driver) {
+        super(driver);
+    }
 
     public String phone() {
         return wait.until(d -> {
@@ -20,7 +23,9 @@ public class ProfilePage extends BasePage {
         text(By.cssSelector("#updateProfileResult h1"));
     }
 
-    public String confirmation() { return text(By.id("updateProfileResult")); }
+    public String confirmation() {
+        return text(By.id("updateProfileResult"));
+    }
 
     public ProfilePage reopen() {
         click(By.linkText("Update Contact Info"));

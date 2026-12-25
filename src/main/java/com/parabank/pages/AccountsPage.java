@@ -1,22 +1,22 @@
 package com.parabank.pages;
 
 import java.math.BigDecimal;
+
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.WebElement;
+
 
 public class AccountsPage extends BasePage {
-    public AccountsPage(WebDriver driver) { super(driver); }
+    public AccountsPage(WebDriver driver) {
+        super(driver);
+    }
 
     public boolean isOverviewVisible() {
-        wait.withMessage(() -> "Account overview did not appear. Current URL: " + driver.getCurrentUrl());
-        return wait.until(d -> {
-            for (WebElement error : d.findElements(By.cssSelector("#rightPanel .error"))) {
-                if (error.isDisplayed() && !error.getText().isBlank())
-                    throw new IllegalStateException("ParaBank account overview failed: " + error.getText().trim());
-            }
-            return d.findElements(By.id("accountTable")).stream().anyMatch(WebElement::isDisplayed);
-        });
+        wait.withMessage(() -> "Account overview did not appear");
+
+        return wait.until(d ->
+                d.findElement(By.id("accountTable")).isDisplayed()
+        );
     }
 
     public TransferPage openTransfer() {
@@ -24,7 +24,9 @@ public class AccountsPage extends BasePage {
         return new TransferPage(driver);
     }
 
-    public void logout() { click(By.linkText("Log Out")); }
+    public void logout() {
+        click(By.linkText("Log Out"));
+    }
 
     private By accountLink(String id) {
         if (!id.matches("\\d+")) throw new IllegalArgumentException("Account ID must be numeric");

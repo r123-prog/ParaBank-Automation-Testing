@@ -4,8 +4,8 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 
 public class BillPayPage extends BasePage {
-    public record Payee(String name, String street, String city, String state,
-                        String zip, String phone, String account) {
+    public record Payee(String name, String street, String city, String state, String zip, String phone,
+                        String account) {
     }
 
     public BillPayPage(WebDriver driver) {

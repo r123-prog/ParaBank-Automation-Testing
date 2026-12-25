@@ -1,102 +1,101 @@
 # ParaBank UI automation
 
-Java 17, Selenium 4, TestNG and Maven test framework for the public [ParaBank demo](https://parabank.parasoft.com/parabank/index.htm).
+Java UI tests for the public [ParaBank demo](https://parabank.parasoft.com/parabank/index.htm), using Selenium WebDriver, TestNG, Maven and the Page Object Model.
 
-## Structure
+## Requirements
 
-| Location | Purpose |
-| --- | --- |
-| `src/main/java/com/parabank/config` | Runtime configuration |
-| `src/test/java/com/parabank/base/BaseTest.java` | Browser setup, teardown and sleep helper |
-| `src/main/java/com/parabank/pages` | Page Object Model and explicit waits |
-| `src/test/java/com/parabank/tests` | Test classes, base classes and data providers |
-| `target/surefire-reports` | TestNG results from Maven |
+- JDK 17 or newer
+- Google Chrome
+- Internet access to ParaBank and, when needed, to download Maven, dependencies and ChromeDriver
 
-## Run
+The Maven wrapper is included. Selenium Manager resolves ChromeDriver when needed.
 
-Install JDK 17 or newer and Chrome. The Maven wrapper downloads Maven on first use. Selenium Manager resolves ChromeDriver when needed and may require internet access.
+## Run tests
+
+Run these commands from the project root in PowerShell.
 
 ```powershell
 .\mvnw.cmd test
 .\mvnw.cmd test "-Dgroups=smoke"
 .\mvnw.cmd test "-Dgroups=regression"
-.\mvnw.cmd test "-Dtest=LoginTest"
+.\mvnw.cmd test "-Dtest=AccountManagementTest"
+```
+
+To run one method:
+
+```powershell
+.\mvnw.cmd test "-Dtest=AccountManagementTest#openCheckingAccount"
+```
+
+Chrome opens visibly by default. For headless execution:
+
+```powershell
 .\mvnw.cmd test "-Dheadless=true"
 ```
 
-Chrome is the only browser and opens visibly by default. Use `-Dheadless=true` to hide the window. Tests start a fresh browser per test invocation.
+In IntelliJ, run a test class or method using TestNG. Put system properties such as `-Dheadless=true` in the run configuration's **VM options**.
+
+Maven reports are written to `target/surefire-reports`.
 
 ## Configuration
 
-System properties take precedence over environment variables.
+`TestConfig` reads system properties first, then environment variables, then the defaults below.
 
-| Property | Environment variable | Default |
+| System property | Environment variable | Default |
 | --- | --- | --- |
-| `baseUrl` | `PARABANK_BASE_URL` | Public ParaBank index URL |
+| `baseUrl` | `PARABANK_BASE_URL` | ParaBank index URL |
+| `username` | `PARABANK_USERNAME` | `parasoft` |
+| `password` | `PARABANK_PASSWORD` | `demo` |
 | `headless` | `PARABANK_HEADLESS` | `false` |
 | `actionDelayMs` | `PARABANK_ACTION_DELAY_MS` | `2000` |
-| `username` | `PARABANK_USERNAME` | `john` |
-| `password` | `PARABANK_PASSWORD` | `demo` |
-| `toAccount` | `PARABANK_TO_ACCOUNT` | Empty |
 
-Chrome pauses for 2 seconds after each click, text entry or selection. To slow it further, use
+To watch the actions more slowly, increase the delay in milliseconds. Set it to `0` to remove the added pause. The delay applies after clicks, text entry and selections in `BasePage`.
 
 ```powershell
 .\mvnw.cmd test "-Dgroups=smoke" "-DactionDelayMs=4000"
 ```
 
-For IntelliJ, add `-DactionDelayMs=4000` under the TestNG run configuration's VM options. Set it to `0` for no added delay.
+### Demo accounts
 
-The default login is `john` / `demo`. Override it with environment variables or system properties when using your own demo account. Use your own account for tests that change data.
+Use a demo customer you control for tests that change data. Set credentials for the current PowerShell session if needed.
 
 ```powershell
 $env:PARABANK_USERNAME = "your-demo-username"
 $env:PARABANK_PASSWORD = "your-demo-password"
-.\mvnw.cmd test "-Dgroups=smoke"
 ```
+
+The source account is fixed to `13455` in `TestConfig.SOURCE_ACCOUNT`. The destination is fixed to `23112` in `DemoSession.destinationAccount()`. Both must exist under the configured customer for transfer tests. Update these values in the code if you use different accounts. The source needs sufficient funds for successful transfers and payments.
+
+Regression tests can create customers and accounts, transfer money, pay a bill and update contact information. The profile test attempts to restore the original phone number. Use synthetic data and avoid running against accounts with concurrent activity. The public demo may be unavailable or reset its data.
+
+## Project structure
+
+| Location | Purpose |
+| --- | --- |
+| `src/main/java/com/parabank/config` | Runtime settings and source account ID |
+| `src/main/java/com/parabank/pages` | Page objects, locators, interactions and waits |
+| `src/test/java/com/parabank/base/BaseTest.java` | Chrome setup and teardown |
+| `src/test/java/com/parabank/tests` | Test classes, shared login and account helpers, and data providers |
+
+Each test invocation gets a fresh Chrome session through `@BeforeMethod` and `@AfterMethod`. `BasePage` uses explicit waits, and the test classes contain TestNG assertions. `TestData` supplies invalid login and mismatched password cases through `@DataProvider`.
 
 ## Test groups
 
-| Group | Coverage |
+- `smoke` checks the login, lookup and registration forms, valid login and account overview.
+- `regression` includes the smoke checks and the additional scenarios below.
+
+## Test coverage
+
+| Test class | Scenarios |
 | --- | --- |
-| `smoke` | Login, lookup and registration forms, valid login and account overview |
-| `regression` | Smoke checks and all additional scenarios below |
+| `LoginTest` | Login form, invalid credentials, forgot-login lookup form |
+| `AuthenticationTest` | Valid login, logout |
+| `RegistrationTest` | Registration form, mismatched passwords, existing username, new customer login and logout |
+| `AccountTest` | Account overview, transfer between accounts |
+| `AccountManagementTest` | Open checking and savings accounts |
+| `TransferTest` | Reject negative and zero amounts, verify sender and receiver balances |
+| `BillPayTest` | Successful payment, empty required fields |
+| `TransactionSearchTest` | Find a transaction by ID and date |
+| `ProfileTest` | Update and restore the contact phone number |
 
-## Scenario coverage
-
-| Scenario | Test method |
-| --- | --- |
-| Successful registration | `RegistrationTest.newCustomerCanLogInAndOut` |
-| Existing username | `RegistrationTest.existingUsernameIsRejected` |
-| Valid login | `AuthenticationTest.validCredentialsLogIn` |
-| Invalid login | `LoginTest.invalidCredentialsAreRejected` |
-| Logout | `AuthenticationTest.logoutReturnsToLogin` |
-| Open checking / savings | `AccountManagementTest.openCheckingAccount` / `openSavingsAccount` |
-| Account overview | `AccountTest.accountOverviewIsVisible` |
-| Successful transfer | `AccountTest.transferBetweenOwnAccounts` |
-| Negative / zero transfer | `TransferTest.negativeTransferIsRejected` / `zeroTransferIsRejected` |
-| Sender / receiver balance | `TransferTest.senderBalanceDecreases` / `receiverBalanceIncreases` |
-| Successful / empty bill payment | `BillPayTest.successfulBillPayment` / `emptyBillPaymentFieldsAreRejected` |
-| Search by ID / date | `TransactionSearchTest.findTransactionById` / `findTransactionByDate` |
-| Update contact information | `ProfileTest.updateContactInformation` |
-
-TestNG descriptions record the requested priority and type. The transfer boundary tests expect rejection and unchanged balances. Transaction searches use an existing transaction from the configured source account.
-
-Tests can change demo data when run. The source account is fixed as `13455` in `TestConfig.SOURCE_ACCOUNT`. It must belong to the configured demo customer. Transfers also require a different destination account belonging to that customer. Balance tests each submit a separate 1.00 transfer. Profile testing attempts to restore the original phone number afterward. Use isolated demo accounts without concurrent activity.
-
-```powershell
-$env:PARABANK_TO_ACCOUNT = "your-second-account-id"
-.\mvnw.cmd test "-Dgroups=regression"
-```
-
-Set `PARABANK_USERNAME` and `PARABANK_PASSWORD` to your own demo account before this command. It can create a customer and accounts, submit transfers and a bill payment, and update contact information on the demo site.
-
-Use only synthetic customer data and accounts you control. The public demo may be unavailable or reset its data.
-
-During verification, the public site returned an internal server error for invalid login attempts. The invalid-login tests report this as a failure because they expect the normal credential rejection message. Authenticated tests require your demo credentials.
-
-## Framework conventions
-
-The shared `BaseTest` contains the protected WebDriver, `@BeforeMethod setUp()`, `@AfterMethod tearDown()`, and a sleep helper. Setup opens the ParaBank homepage and sets a five-second implicit wait. Teardown quits the browser. Tests extend `BaseTest`. Account tests log in using the configured credentials.
-
-`@Test` uses the `smoke` and `regression` groups. `@DataProvider` supplies invalid login and password confirmation cases. TestNG assertions live in tests. Page objects own locators and interactions and use explicit waits. Prefer explicit waits over the sleep helper.
+Transfer balance tests each submit a separate 1.00 transfer. Tests may be skipped when a required precondition is missing, such as sufficient source funds or an existing transaction for search. If a test fails, check the TestNG error, account IDs, credentials and demo site availability.

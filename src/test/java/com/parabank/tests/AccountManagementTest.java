@@ -8,10 +8,14 @@ import org.testng.annotations.Test;
 
 public class AccountManagementTest extends BaseTest {
     @Test(groups = "regression", description = "High - Positive")
-    public void openCheckingAccount() { openAccount("CHECKING"); }
+    public void openCheckingAccount() {
+        openAccount("CHECKING");
+    }
 
     @Test(groups = "regression", description = "High - Positive")
-    public void openSavingsAccount() { openAccount("SAVINGS"); }
+    public void openSavingsAccount() {
+        openAccount("SAVINGS");
+    }
 
     private void openAccount(String type) {
         String fundingAccount = DemoSession.sourceAccount();

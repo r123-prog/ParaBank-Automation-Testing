@@ -1,26 +1,29 @@
 package com.parabank.tests;
 
 import com.parabank.pages.RegistrationPage.Customer;
+
 import java.util.UUID;
+
 import org.testng.annotations.DataProvider;
 
 public final class TestData {
-    private TestData() {}
+    private TestData() {
+    }
 
     @DataProvider(name = "invalidLogins")
     public static Object[][] invalidLogins() {
         String id = UUID.randomUUID().toString();
-        return new Object[][] {
-            {"missing-" + id, "InvalidPass123!"},
-            {"unknown-" + id, "AnotherPass456!"}
+        return new Object[][]{
+                {"missing-" + id, "InvalidPass123!"},
+                {"unknown-" + id, "AnotherPass456!"}
         };
     }
 
     @DataProvider(name = "mismatchedPasswords")
     public static Object[][] mismatchedPasswords() {
-        return new Object[][] {
-            {"TestPass123!", "DifferentPass123!"},
-            {"TestPass456!", "TestPass457!"}
+        return new Object[][]{
+                {"TestPass123!", "DifferentPass123!"},
+                {"TestPass456!", "TestPass457!"}
         };
     }
 

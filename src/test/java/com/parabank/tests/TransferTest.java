@@ -3,14 +3,17 @@ package com.parabank.tests;
 import com.parabank.base.BaseTest;
 import com.parabank.pages.AccountsPage;
 import com.parabank.pages.TransferPage;
+
 import java.math.BigDecimal;
+
 import org.testng.Assert;
 import org.testng.SkipException;
 import org.testng.annotations.Test;
 
 public class TransferTest extends BaseTest {
     private record Accounts(AccountsPage page, String from, String to,
-                            BigDecimal senderBalance, BigDecimal receiverBalance) {}
+                            BigDecimal senderBalance, BigDecimal receiverBalance) {
+    }
 
     private Accounts prepare() {
         String from = DemoSession.sourceAccount();
@@ -32,10 +35,14 @@ public class TransferTest extends BaseTest {
     }
 
     @Test(groups = "regression", description = "High - Negative")
-    public void negativeTransferIsRejected() { rejectedAmount("-1.00"); }
+    public void negativeTransferIsRejected() {
+        rejectedAmount("-1.00");
+    }
 
     @Test(groups = "regression", description = "High - Boundary")
-    public void zeroTransferIsRejected() { rejectedAmount("0.00"); }
+    public void zeroTransferIsRejected() {
+        rejectedAmount("0.00");
+    }
 
     private void rejectedAmount(String amount) {
         Accounts accounts = prepare();

@@ -12,8 +12,8 @@ public class BillPayTest extends BaseTest {
         String from = DemoSession.sourceAccount();
         AccountsPage accounts = DemoSession.logIn(driver);
         BillPayPage billPay = accounts.openBillPay();
-        BillPayPage.Payee payee = new BillPayPage.Payee("Demo Utility", "123 Example Street",
-                "Boston", "MA", "02110", "5551234567", "123456789");
+        BillPayPage.Payee payee = new BillPayPage.Payee("John", "123 NewYork",
+                "Boston", "MA", "02110", "5551234567", "23112");
         billPay.submit(payee, "1.00", from);
         String confirmation = billPay.confirmation();
         Assert.assertTrue(confirmation.contains("Bill Payment Complete") && confirmation.contains(payee.name()),

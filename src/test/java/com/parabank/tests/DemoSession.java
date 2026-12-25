@@ -7,7 +7,8 @@ import org.openqa.selenium.WebDriver;
 import org.testng.SkipException;
 
 final class DemoSession {
-    private DemoSession() {}
+    private DemoSession() {
+    }
 
     static AccountsPage logIn(WebDriver driver) {
         if (TestConfig.username().isBlank() || TestConfig.password().isBlank()) {

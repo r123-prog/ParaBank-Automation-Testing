@@ -16,7 +16,6 @@ public class ProfileTest extends BaseTest {
             Assert.assertTrue(profile.confirmation().contains("Profile Updated"), "Profile update should be confirmed");
             Assert.assertEquals(profile.reopen().phone(), testPhone, "Updated phone should be saved");
         } finally {
-            // Restore the original contact number even if verification fails.
             profile.reopen().updatePhone(originalPhone);
         }
     }

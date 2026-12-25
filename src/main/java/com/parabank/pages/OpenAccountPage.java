@@ -4,7 +4,9 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 
 public class OpenAccountPage extends BasePage {
-    public OpenAccountPage(WebDriver driver) { super(driver); }
+    public OpenAccountPage(WebDriver driver) {
+        super(driver);
+    }
 
     public String open(String type, String fundingAccount) {
         selectText(By.id("type"), type);
@@ -13,5 +15,7 @@ public class OpenAccountPage extends BasePage {
         return text(By.id("newAccountId"));
     }
 
-    public String confirmation() { return text(By.id("openAccountResult")); }
+    public String confirmation() {
+        return text(By.id("openAccountResult"));
+    }
 }

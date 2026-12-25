@@ -4,7 +4,9 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 
 public class TransactionsPage extends BasePage {
-    public TransactionsPage(WebDriver driver) { super(driver); }
+    public TransactionsPage(WebDriver driver) {
+        super(driver);
+    }
 
     public void findById(String account, String transactionId) {
         selectValue(By.id("accountId"), account);

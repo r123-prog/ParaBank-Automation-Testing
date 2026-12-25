@@ -44,5 +44,7 @@ public class RegistrationPage extends BasePage {
         return text(By.id("rightPanel"));
     }
 
-    public String validationError() { return text(By.cssSelector("#customerForm .error")); }
+    public String validationError() {
+        return text(By.cssSelector("#customerForm .error"));
+    }
 }

@@ -4,6 +4,7 @@ import com.parabank.config.TestConfig;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
+
 import java.util.List;
 
 public class LoginPage extends BasePage {
@@ -14,7 +15,9 @@ public class LoginPage extends BasePage {
     private final By forgot = By.linkText("Forgot login info?");
     private final By error = By.cssSelector("#rightPanel .error");
 
-    public LoginPage(WebDriver driver) { super(driver); }
+    public LoginPage(WebDriver driver) {
+        super(driver);
+    }
 
     public LoginPage open() {
         driver.get(TestConfig.baseUrl());
@@ -30,23 +33,24 @@ public class LoginPage extends BasePage {
 
     public AccountsPage loginAndOpenAccounts(String user, String pass) {
         login(user, pass);
-        wait.withMessage("No login result appeared. Check the ParaBank page and server.");
-        wait.until(d -> {
-            List<WebElement> errors = d.findElements(error);
-            for (WebElement element : errors) {
-                if (element.isDisplayed() && !element.getText().isBlank()) {
-                    throw new IllegalStateException("ParaBank login failed: " + element.getText().trim());
-                }
-            }
-            return d.findElements(By.linkText("Accounts Overview")).stream().anyMatch(WebElement::isDisplayed);
-        });
+
+        wait.withMessage("Login failed or Accounts Overview did not appear");
+
+        wait.until(d ->
+                d.findElement(By.linkText("Accounts Overview")).isDisplayed()
+        );
+
         click(By.linkText("Accounts Overview"));
+
         AccountsPage accounts = new AccountsPage(driver);
         accounts.isOverviewVisible();
+
         return accounts;
     }
 
-    public String errorMessage() { return text(error); }
+    public String errorMessage() {
+        return text(error);
+    }
 
     public RegistrationPage openRegistration() {
         click(register);
@@ -58,5 +62,7 @@ public class LoginPage extends BasePage {
         return new LookupPage(driver);
     }
 
-    public boolean isLoginVisible() { return displayed(username); }
+    public boolean isLoginVisible() {
+        return displayed(username);
+    }
 }
