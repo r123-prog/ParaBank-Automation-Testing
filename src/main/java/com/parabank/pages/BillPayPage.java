@@ -6,11 +6,16 @@ import org.openqa.selenium.support.ui.Select;
 
 public class BillPayPage extends BasePage {
     public record Payee(String name, String street, String city, String state,
-                        String zip, String phone, String account) {}
+                        String zip, String phone, String account) {
+    }
 
-    public BillPayPage(WebDriver driver) { super(driver); }
+    public BillPayPage(WebDriver driver) {
+        super(driver);
+    }
 
-    private By field(String name) { return By.name(name); }
+    private By field(String name) {
+        return By.name(name);
+    }
 
     public void submit(Payee payee, String amount, String from) {
         type(field("payee.name"), payee.name());
@@ -26,7 +31,15 @@ public class BillPayPage extends BasePage {
         send();
     }
 
-    public void send() { click(By.cssSelector("input[value='Send Payment']")); }
-    public String confirmation() { return text(By.id("billpayResult")); }
-    public String requiredNameError() { return text(By.id("validationModel-name")); }
+    public void send() {
+        click(By.cssSelector("input[value='Send Payment']"));
+    }
+
+    public String confirmation() {
+        return text(By.id("billpayResult"));
+    }
+
+    public String requiredNameError() {
+        return text(By.id("validationModel-name"));
+    }
 }
