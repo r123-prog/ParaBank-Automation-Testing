@@ -37,7 +37,6 @@ System properties take precedence over environment variables.
 | `actionDelayMs` | `PARABANK_ACTION_DELAY_MS` | `2000` |
 | `username` | `PARABANK_USERNAME` | `john` |
 | `password` | `PARABANK_PASSWORD` | `demo` |
-| `fromAccount` | `PARABANK_FROM_ACCOUNT` | Empty |
 | `toAccount` | `PARABANK_TO_ACCOUNT` | Empty |
 
 Chrome pauses for 2 seconds after each click, text entry or selection. To slow it further, use
@@ -83,10 +82,9 @@ $env:PARABANK_PASSWORD = "your-demo-password"
 
 TestNG descriptions record the requested priority and type. The transfer boundary tests expect rejection and unchanged balances. Transaction searches use an existing transaction from the configured source account.
 
-Tests can change demo data when run. Configure a demo customer and distinct account IDs belonging to that customer before running transfer tests. Account opening and bill payment require a source account. Balance tests each submit a separate 1.00 transfer. Profile testing attempts to restore the original phone number afterward. Use isolated demo accounts without concurrent activity.
+Tests can change demo data when run. The source account is fixed as `13455` in `TestConfig.SOURCE_ACCOUNT`. It must belong to the configured demo customer. Transfers also require a different destination account belonging to that customer. Balance tests each submit a separate 1.00 transfer. Profile testing attempts to restore the original phone number afterward. Use isolated demo accounts without concurrent activity.
 
 ```powershell
-$env:PARABANK_FROM_ACCOUNT = "your-first-account-id"
 $env:PARABANK_TO_ACCOUNT = "your-second-account-id"
 .\mvnw.cmd test "-Dgroups=regression"
 ```

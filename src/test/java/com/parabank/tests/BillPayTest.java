@@ -9,7 +9,7 @@ import org.testng.annotations.Test;
 public class BillPayTest extends BaseTest {
     @Test(groups = "regression", description = "High - Positive")
     public void successfulBillPayment() {
-        String from = "13455";
+        String from = DemoSession.sourceAccount();
         AccountsPage accounts = DemoSession.logIn(driver);
         BillPayPage billPay = accounts.openBillPay();
         BillPayPage.Payee payee = new BillPayPage.Payee("Demo Utility", "123 Example Street",

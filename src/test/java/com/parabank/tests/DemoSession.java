@@ -17,7 +17,7 @@ final class DemoSession {
     }
 
     static String sourceAccount() {
-        return accountId("fromAccount", "PARABANK_FROM_ACCOUNT");
+        return TestConfig.SOURCE_ACCOUNT;
     }
 
     static String destinationAccount() {

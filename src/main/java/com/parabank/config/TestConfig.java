@@ -1,6 +1,8 @@
 package com.parabank.config;
 
 public final class TestConfig {
+    public static final String SOURCE_ACCOUNT = "13455";
+
     private TestConfig() {}
 
     public static String value(String property, String environment, String fallback) {

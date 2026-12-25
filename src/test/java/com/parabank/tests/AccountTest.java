@@ -24,11 +24,8 @@ public class AccountTest extends BaseTest {
 
     @Test(groups = "regression", description = "High - Positive")
     public void transferBetweenOwnAccounts() {
-        String from = TestConfig.value("fromAccount", "PARABANK_FROM_ACCOUNT", "");
-        String to = TestConfig.value("toAccount", "PARABANK_TO_ACCOUNT", "");
-        if (from.isBlank() || to.isBlank() || from.equals(to)) {
-            throw new SkipException("Set distinct PARABANK_FROM_ACCOUNT and PARABANK_TO_ACCOUNT values");
-        }
+        String from = DemoSession.sourceAccount();
+        String to = DemoSession.destinationAccount();
         logIn();
         TransferPage transfer = new AccountsPage(driver).openTransfer();
         transfer.transfer("1.00", from, to);
