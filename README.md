@@ -34,11 +34,20 @@ System properties take precedence over environment variables.
 | --- | --- | --- |
 | `baseUrl` | `PARABANK_BASE_URL` | Public ParaBank index URL |
 | `headless` | `PARABANK_HEADLESS` | `false` |
+| `actionDelayMs` | `PARABANK_ACTION_DELAY_MS` | `2000` |
 | `username` | `PARABANK_USERNAME` | `john` |
 | `password` | `PARABANK_PASSWORD` | `demo` |
 | `fromAccount` | `PARABANK_FROM_ACCOUNT` | Empty |
 | `toAccount` | `PARABANK_TO_ACCOUNT` | Empty |
 | `allowWrites` | `PARABANK_ALLOW_WRITES` | `false` |
+
+Chrome pauses for 2 seconds after each click, text entry or selection. To slow it further, use
+
+```powershell
+.\mvnw.cmd test "-Dgroups=smoke" "-DactionDelayMs=4000"
+```
+
+For IntelliJ, add `-DactionDelayMs=4000` under the TestNG run configuration's VM options. Set it to `0` for no added delay.
 
 The default login is `john` / `demo`. Override it with environment variables or system properties when using your own demo account. Use your own account for tests that change data.
 

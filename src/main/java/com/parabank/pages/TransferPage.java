@@ -2,7 +2,6 @@ package com.parabank.pages;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 
 public class TransferPage extends BasePage {
@@ -10,8 +9,8 @@ public class TransferPage extends BasePage {
 
     public void transfer(String amount, String from, String to) {
         type(By.id("amount"), amount);
-        new Select(visible(By.id("fromAccountId"))).selectByVisibleText(from);
-        new Select(visible(By.id("toAccountId"))).selectByVisibleText(to);
+        selectText(By.id("fromAccountId"), from);
+        selectText(By.id("toAccountId"), to);
         click(By.cssSelector("input[value='Transfer']"));
     }
 

@@ -17,6 +17,17 @@ public final class TestConfig {
         return Boolean.parseBoolean(value("headless", "PARABANK_HEADLESS", "false"));
     }
 
+    public static long actionDelayMillis() {
+        String delay = value("actionDelayMs", "PARABANK_ACTION_DELAY_MS", "2000");
+        try {
+            long millis = Long.parseLong(delay);
+            if (millis < 0) throw new NumberFormatException("Negative delay");
+            return millis;
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("actionDelayMs must be a non-negative integer", e);
+        }
+    }
+
     public static String username() {
         return value("username", "PARABANK_USERNAME", "parasoft");
     }

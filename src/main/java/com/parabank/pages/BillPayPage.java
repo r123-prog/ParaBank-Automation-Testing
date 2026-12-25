@@ -2,7 +2,6 @@ package com.parabank.pages;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.support.ui.Select;
 
 public class BillPayPage extends BasePage {
     public record Payee(String name, String street, String city, String state,
@@ -27,7 +26,7 @@ public class BillPayPage extends BasePage {
         type(field("payee.accountNumber"), payee.account());
         type(field("verifyAccount"), payee.account());
         type(field("amount"), amount);
-        new Select(visible(field("fromAccountId"))).selectByValue(from);
+        selectValue(field("fromAccountId"), from);
         send();
     }
 
