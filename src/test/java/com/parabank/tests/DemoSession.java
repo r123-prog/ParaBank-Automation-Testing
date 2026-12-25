@@ -21,14 +21,6 @@ final class DemoSession {
     }
 
     static String destinationAccount() {
-        String to = accountId("toAccount", "PARABANK_TO_ACCOUNT");
-        if (to.equals(sourceAccount())) throw new SkipException("Configure two distinct account IDs");
-        return to;
-    }
-
-    private static String accountId(String property, String environment) {
-        String id = TestConfig.value(property, environment, "");
-        if (!id.matches("\\d+")) throw new SkipException("Set " + environment + " to a numeric demo account ID");
-        return id;
+        return "23112";
     }
 }
